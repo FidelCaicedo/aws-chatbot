@@ -40,52 +40,52 @@ def get_supported_models():
     """
     
     return {
-        # Claude Models (includes both ON_DEMAND and INFERENCE_PROFILE models)
-        "anthropic.claude-3-haiku-20240307-v1:0": {
+        # Claude Models (using cross-region inference profiles)
+        "us.anthropic.claude-3-haiku-20240307-v1:0": {
             "name": "Claude 3 Haiku",
             "provider": "Anthropic",
             "tier": "fast"
         },
-        "anthropic.claude-3-sonnet-20240229-v1:0": {
-            "name": "Claude 3 Sonnet", 
+        "us.anthropic.claude-3-sonnet-20240229-v1:0": {
+            "name": "Claude 3 Sonnet",
             "provider": "Anthropic",
             "tier": "balanced"
         },
-        "anthropic.claude-3-5-sonnet-20240620-v1:0": {
+        "us.anthropic.claude-3-5-sonnet-20240620-v1:0": {
             "name": "Claude 3.5 Sonnet",
             "provider": "Anthropic",
             "tier": "balanced"
         },
-        "anthropic.claude-3-5-sonnet-20241022-v2:0": {
+        "us.anthropic.claude-3-5-sonnet-20241022-v2:0": {
             "name": "Claude 3.5 Sonnet v2",
             "provider": "Anthropic",
             "tier": "balanced"
         },
-        "anthropic.claude-3-5-haiku-20241022-v1:0": {
+        "us.anthropic.claude-3-5-haiku-20241022-v1:0": {
             "name": "Claude 3.5 Haiku",
             "provider": "Anthropic",
             "tier": "fast"
         },
-        "anthropic.claude-3-7-sonnet-20250219-v1:0": {
+        "us.anthropic.claude-3-7-sonnet-20250219-v1:0": {
             "name": "Claude 3.7 Sonnet",
             "provider": "Anthropic",
             "tier": "premium"
         },
         
-        # Amazon Nova Models
-        "amazon.nova-micro-v1:0": {
+        # Amazon Nova Models (using cross-region inference profiles)
+        "us.amazon.nova-micro-v1:0": {
             "name": "Amazon Nova Micro",
             "provider": "Amazon",
             "tier": "fast"
         },
-        "amazon.nova-lite-v1:0": {
-            "name": "Amazon Nova Lite", 
+        "us.amazon.nova-lite-v1:0": {
+            "name": "Amazon Nova Lite",
             "provider": "Amazon",
             "tier": "fast"
         },
-        "amazon.nova-pro-v1:0": {
+        "us.amazon.nova-pro-v1:0": {
             "name": "Amazon Nova Pro",
-            "provider": "Amazon", 
+            "provider": "Amazon",
             "tier": "balanced"
         },
         
@@ -258,7 +258,7 @@ def get_best_available_model(available_models=None, prefer_tier="fast", use_cach
         
     if not available_models:
         # Fallback to most common model
-        fallback = "anthropic.claude-3-haiku-20240307-v1:0"
+        fallback = "us.anthropic.claude-3-haiku-20240307-v1:0"
         logger.warning(f"No available models found. Using fallback: {fallback}")
         return fallback
     

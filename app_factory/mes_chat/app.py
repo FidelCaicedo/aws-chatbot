@@ -180,8 +180,7 @@ def enforce_schema_first(response, client, model_id, temperature, conversation):
                     # Create a tool error response that instructs to get schema first
                     tool_result = {
                         "toolUseId": tool_use["toolUseId"],
-                        "content": [{"text": "Error: You must get the database schema first to understand the available tables and columns before executing SQL queries."}],
-                        "status": "error"
+                        "content": [{"text": "Error: You must get the database schema first to understand the available tables and columns before executing SQL queries."}]
                     }
                     
                     tool_result_message = {
@@ -279,8 +278,7 @@ def handle_tool_request(client, tool, model_id, temperature, conversation, query
             # Prepare the error response
             tool_result = {
                 "toolUseId": tool_use_id,
-                "content": [{"text": f"Error executing SQL: {result['error']}"}],
-                "status": "error"
+                "content": [{"text": f"Error executing SQL: {result['error']}"}]
             }
     
     elif tool_name == "get_schema":
@@ -312,11 +310,10 @@ def handle_tool_request(client, tool, model_id, temperature, conversation, query
         
         tool_response["success"] = False
         tool_response["error"] = f"Unknown tool: {tool_name}"
-        
+
         tool_result = {
             "toolUseId": tool_use_id,
-            "content": [{"text": f"Unknown tool: {tool_name}"}],
-            "status": "error"
+            "content": [{"text": f"Unknown tool: {tool_name}"}]
         }
     
     # Add the tool result to the conversation
@@ -430,9 +427,9 @@ def run_mes_chat():
             
             # If no models found, provide sensible defaults
             if not model_options:
-                model_options = ["Anthropic - Claude 3 Haiku (fast)", "Amazon - Nova Lite (fast)", 
+                model_options = ["Anthropic - Claude 3 Haiku (fast)", "Amazon - Nova Lite (fast)",
                                 "Mistral AI - Mistral Large 2 (balanced)"]
-                model_ids = ["anthropic.claude-3-haiku-20240307-v1:0", "us.amazon.nova-lite-v1:0",
+                model_ids = ["us.anthropic.claude-3-haiku-20240307-v1:0", "us.amazon.nova-lite-v1:0",
                             "mistral.mistral-large-2407-v1:0"]
             
             # Find the default model to select (use get_best_available_model)

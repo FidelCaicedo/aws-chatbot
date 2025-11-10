@@ -1493,9 +1493,9 @@ def display_ai_insights_tab():
             
             # Define fallback models if none are found
             if not model_options:
-                model_options = ["Anthropic - Claude 3 Haiku (fast)", "Amazon - Nova Lite (fast)", 
+                model_options = ["Anthropic - Claude 3 Haiku (fast)", "Amazon - Nova Lite (fast)",
                                 "Mistral AI - Mistral Large 2 (balanced)"]
-                model_ids = ["anthropic.claude-3-haiku-20240307-v1:0", "us.amazon.nova-lite-v1:0",
+                model_ids = ["us.anthropic.claude-3-haiku-20240307-v1:0", "us.amazon.nova-lite-v1:0",
                             "mistral.mistral-large-2407-v1:0"]
             
             # Get best model using our utility function
